@@ -2,6 +2,8 @@ import { CLICommand } from "./state.js";
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
 import { commandMapBackward, commandMapForward } from "./command_map.js";
+import { commandExplore } from "./command_explore.js";
+import { commandCatch } from "./command_catch.js";
 
 
 export function getCommands(): Record<string, CLICommand> {
@@ -25,6 +27,16 @@ export function getCommands(): Record<string, CLICommand> {
             name: "mapb",
             description: "Fetches a list of the previous twenty location areas",
             callback: commandMapBackward,
+        },
+        explore: {
+            name: "explore",
+            description: "Fetches a list of pokemon in the selected area",
+            callback: commandExplore,
+        },
+        catch: {
+            name: "catch",
+            description: "Catches a pokemon and adds it to the pokedex if new",
+            callback: commandCatch,
         }
     };
 }

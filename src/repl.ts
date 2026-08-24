@@ -11,12 +11,13 @@ export function startREPL(state: State) {
         }
         console.log("Processing input:", input, "Words:", cleaned);
         const userCommand = cleaned[0];
+        const locationName = cleaned[1];
         if (Object.hasOwn(state.commands, userCommand)) {
             const command = state.commands[userCommand];
             console.log("Found cmd: ", command);
             try {
                 console.log("About to execute callback...");
-                await command.callback(state);
+                await command.callback(state, locationName);
                 console.log("Callback finished executing.");
             } catch (error) {
                 console.log("Error found");
